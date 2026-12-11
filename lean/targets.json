@@ -24,6 +24,30 @@
           "value": "确定开边界超对称费米子链在弱耦合和强耦合区间的中心占据概率极限，探测格点按粒子数奇偶分别选取。"
         }
       },
+      "review": {
+        "boundary_cases": "The ray at zero coupling is the uniform kink ray. The central probe is empty on each kink. At unit magnitude the rationalized weak branch and the strong formula both give one third.",
+        "correspondence": {
+          "conclusion": "For every admissible sequence the parity-dependent occupation probabilities converge to the displayed weak or strong branch for the fixed coupling magnitude.",
+          "correspondence": "The paper labels physical sites from one and the matrix uses finite indices starting from zero. The density compensates for this offset and the signed matrix realizes the dressed annihilator.",
+          "definitions": "The finite hard-core space, the signed removal operator, the first staggering pattern and the normalized occupation expectation have the same meanings in the source and Lean.",
+          "hypotheses": "Each positive particle count specifies a chain of three times that many sites with open endpoints. The coupling is fixed and real. The vector is in the specified particle sector and selected zero-energy ray.",
+          "reviewer": "site-review-nSqGZiiQQZzmwt-DYEwQ30jzpzZyJ28fN0SZGc53owA",
+          "scope": "The audit covers the independently posed open-chain central-density limit under the first staggering. The periodic-chain comparison and other probes provide context.",
+          "source_statement": "The fixed second arXiv version explicitly conjectures the two thermodynamic expressions at the center probe on printed page eleven."
+        },
+        "dependencies": "The frozen Lean target uses Mathlib finite sums, matrices, squared norms, real square roots and filters. The source correspondence uses the model, the cited finite ground-state result and the continuity selection.",
+        "domains": "The length parameter covers all positive integers. The scalar parameter is real, occupation values are binary, ground-state coefficients are complex and densities are real.",
+        "evidence": {
+          "audit_sha256": "06c764ca5c67d77e030d9dd697063b13a9c0b86e4134b90f1e928ab41c7b6699",
+          "owner_pull_request": 1,
+          "proposal_sha256": "98e24551ac769b97a9aa0042f2edc4afd76b068796c1f7eef286f7f80ad03238"
+        },
+        "nonvacuity": "The target requires a qualifying nonzero state at every positive size. Finite-chain existence comes from the source model and the selected kink construction, and the squared norm in the density is positive.",
+        "preparer": "site-publication-627a7927027a2f44f18be8479d9ac744ee1f6c47",
+        "reviewer": "site-review-nSqGZiiQQZzmwt-DYEwQ30jzpzZyJ28fN0SZGc53owA",
+        "source_sha256": "01d5fc54b78bf239508e10b5c372a6199d1c3c2118f8143bb913ce3430a0bdaf",
+        "target_digest": "5860bc4af194bef7ce45671c11739c5910560b10a8b6e7bf1e5baefe81674a22"
+      },
       "source": {
         "authors": [
           "Matteo Beccaria",
@@ -35,7 +59,7 @@
         "revision": "627a7927027a2f44f18be8479d9ac744ee1f6c47",
         "sha256": "01d5fc54b78bf239508e10b5c372a6199d1c3c2118f8143bb913ce3430a0bdaf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5860bc4af194bef7ce45671c11739c5910560b10a8b6e7bf1e5baefe81674a22"
     }
   }
