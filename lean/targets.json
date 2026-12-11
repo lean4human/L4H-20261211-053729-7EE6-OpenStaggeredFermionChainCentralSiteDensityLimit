@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-053729-7EE6-OpenStaggeredFermionChainCentralSiteDensityLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the open supersymmetric fermion chain with $N=3n$ sites for each integer $n\\ge1$, with the couplings $(y,1,y)$ repeated from site one. Choose the central probe site by\n$$\nj_c(n)=\n\\begin{cases}\n\\dfrac{3n}{2}-1, & n\\text{ even},\\\\[4pt]\n\\dfrac{3n+1}{2}, & n\\text{ odd}.\n\\end{cases}\n$$\nFor every fixed real coupling $y$ and every choice of the specified nonzero ground state $\\Psi_n(y)$ for each chain size, Beccaria and Hagendorf conjecture that the normalized occupation probability at this site satisfies\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(j_c(n))}(y)=\\rho_\\infty(|y|),\n$$\nwhere\n$$\n\\rho_\\infty(r)=\n\\begin{cases}\n\\dfrac{2r^2}{1+2r^2+\\sqrt{1+8r^2}}, & 0\\le r\\le 1,\\\\[6pt]\n\\dfrac{4r^2-1+4r\\sqrt{r^2-1}}{1+8r^2}, & r>1.\n\\end{cases}\n$$\nThe weak-coupling branch is written in rationalized form and gives the common branch value $1/3$ at $|y|=1$. The magnitude $|y|$ expresses the evenness of the occupation probability under reversal of the coupling sign.",
+          "title": "Beccaria–Hagendorf central-site density conjecture for the open staggered fermion chain",
+          "value": "Determines the limiting central occupation probability of an open supersymmetric fermion chain across the weak and strong coupling regimes, with the observation site chosen separately for each parity of the particle count."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge1$，考虑含 $N=3n$ 个格点的开边界超对称费米子链，从第一格点起重复交错耦合 $(y,1,y)$。按下式选取中心探测格点。\n$$\nj_c(n)=\n\\begin{cases}\n\\dfrac{3n}{2}-1, & n\\text{ 为偶数},\\\\[4pt]\n\\dfrac{3n+1}{2}, & n\\text{ 为奇数}.\n\\end{cases}\n$$\nBeccaria 与 Hagendorf 猜想，对每个固定的实耦合 $y$，并对每个链长任取符合下述定义的非零基态 $\\Psi_n(y)$，所选格点上的归一化占据概率满足\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(j_c(n))}(y)=\\rho_\\infty(|y|),\n$$\n其中\n$$\n\\rho_\\infty(r)=\n\\begin{cases}\n\\dfrac{2r^2}{1+2r^2+\\sqrt{1+8r^2}}, & 0\\le r\\le 1,\\\\[6pt]\n\\dfrac{4r^2-1+4r\\sqrt{r^2-1}}{1+8r^2}, & r>1.\n\\end{cases}\n$$\n弱耦合分支采用有理化形式，在 $|y|=1$ 处给出两支共同的值 $1/3$。以 $|y|$ 表示耦合强度，是因为变换耦合符号保持占据概率。",
+          "title": "Beccaria–Hagendorf 开边界交错费米子链中心格点密度猜想",
+          "value": "确定开边界超对称费米子链在弱耦合和强耦合区间的中心占据概率极限，探测格点按粒子数奇偶分别选取。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matteo Beccaria",
+          "Christian Hagendorf"
+        ],
+        "locator": "Section Three, subsection One, part Three, printed page eleven, the paragraph on the centre of the chain and the piecewise formula that follows.",
+        "path": "README.md",
+        "prior_credit": "Beccaria and Hagendorf proposed the open-chain limit. They compare the formula with densities in the parity-even ground state of the periodic chain studied by Paul Fendley and Christian Hagendorf. They cite Liza Huijse and Kareljan Schoutens for the finite-chain ground-state ray at nonzero couplings, and Liza Huijse, N. Moran, J. Vala and Kareljan Schoutens for the zero-coupling kink state.",
+        "revision": "627a7927027a2f44f18be8479d9ac744ee1f6c47",
+        "sha256": "01d5fc54b78bf239508e10b5c372a6199d1c3c2118f8143bb913ce3430a0bdaf"
+      },
+      "state": "preparing",
+      "target_digest": "5860bc4af194bef7ce45671c11739c5910560b10a8b6e7bf1e5baefe81674a22"
+    }
+  }
 }
