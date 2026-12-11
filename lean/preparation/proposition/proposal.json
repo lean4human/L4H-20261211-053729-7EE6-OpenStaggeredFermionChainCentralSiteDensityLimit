@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the open supersymmetric fermion chain with $N=3n$ sites for each integer $n\\ge1$, with the couplings $(y,1,y)$ repeated from site one. Choose the central probe site by",
+      "id": "finite-open-chain",
+      "lean_fragment": "    let Configuration (length : ℕ) :=\n      {a : Fin length → Bool //\n        ∀ i j : Fin length, i.val + 1 = j.val → a i = false ∨ a j = false}\n    let State (length : ℕ) := Configuration length → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The orthonormal occupation basis consists of binary strings $a=(a_1,\\ldots,a_N)\\in\\{0,1\\}^N$ with $a_ja_{j+1}=0$ for $1\\le j<N$. The two fictitious sites $0$ and $N+1$ are fixed empty. The annihilator $c_j$ removes an occupied particle at site $j$ with sign $(-1)^{a_1+\\cdots+a_{j-1}}$ and acts by zero on a string with $a_j=0$. Put $P_j=1-c_j^\\dagger c_j$ at the physical sites and $P_0=P_{N+1}=1$. For every integer $1\\le p\\le n$ set $\\lambda_{3p-2}=\\lambda_{3p}=y$ and $\\lambda_{3p-1}=1$. The supercharge and Hamiltonian are\n$$\nQ=\\sum_{j=1}^N\\lambda_j P_{j-1}c_jP_{j+1},\\qquad H=QQ^\\dagger+Q^\\dagger Q.\n$$",
+      "id": "staggered-supercharge",
+      "lean_fragment": "    let supercharge (length : ℕ) (y : ℝ) :\n        Matrix (Configuration length) (Configuration length) ℂ :=\n      Matrix.of fun a b =>\n        Finset.univ.sum fun j : Fin length =>\n          if b.val j = true ∧ a.val j = false ∧\n              (∀ i : Fin length, i ≠ j → a.val i = b.val i) then\n            (if j.val % 3 = 1 then (1 : ℂ) else (y : ℂ)) *\n              (-1 : ℂ) ^\n                (Finset.univ.filter (fun i : Fin length => i < j ∧ b.val i = true)).card\n          else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The orthonormal occupation basis consists of binary strings $a=(a_1,\\ldots,a_N)\\in\\{0,1\\}^N$ with $a_ja_{j+1}=0$ for $1\\le j<N$. The two fictitious sites $0$ and $N+1$ are fixed empty. The annihilator $c_j$ removes an occupied particle at site $j$ with sign $(-1)^{a_1+\\cdots+a_{j-1}}$ and acts by zero on a string with $a_j=0$. Put $P_j=1-c_j^\\dagger c_j$ at the physical sites and $P_0=P_{N+1}=1$. For every integer $1\\le p\\le n$ set $\\lambda_{3p-2}=\\lambda_{3p}=y$ and $\\lambda_{3p-1}=1$. The supercharge and Hamiltonian are\n$$\nQ=\\sum_{j=1}^N\\lambda_j P_{j-1}c_jP_{j+1},\\qquad H=QQ^\\dagger+Q^\\dagger Q.\n$$\nHere $\\dagger$ denotes the Hilbert adjoint. For $y\\ne0$ take any nonzero vector in the unique zero-energy ground-state ray in the sector with exactly $n$ particles. At $y=0$ take the ray selected by continuity from nonzero coupling. Its representative is the uniform sum of the $n+1$ kink configurations $(100)^m(001)^{n-m}$ for $m=0,\\ldots,n$, where the powers denote repetition of the corresponding three-site blocks. The normalized occupation probability is",
+      "id": "zero-energy-particle-sector",
+      "lean_fragment": "    let isGroundState (n : ℕ) (y : ℝ) (ψ : State (3 * n)) : Prop :=\n      ψ ≠ 0 ∧\n      (∀ a : Configuration (3 * n),\n        (Finset.univ.filter (fun j : Fin (3 * n) => a.val j = true)).card ≠ n →\n          ψ a = 0) ∧\n      Matrix.mulVec (supercharge (3 * n) y) ψ = 0 ∧\n      Matrix.mulVec (Matrix.conjTranspose (supercharge (3 * n) y)) ψ = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\dagger$ denotes the Hilbert adjoint. For $y\\ne0$ take any nonzero vector in the unique zero-energy ground-state ray in the sector with exactly $n$ particles. At $y=0$ take the ray selected by continuity from nonzero coupling. Its representative is the uniform sum of the $n+1$ kink configurations $(100)^m(001)^{n-m}$ for $m=0,\\ldots,n$, where the powers denote repetition of the corresponding three-site blocks. The normalized occupation probability is",
+      "id": "selected-zero-coupling-state",
+      "lean_fragment": "    let isKink (n : ℕ) (a : Configuration (3 * n)) : Prop :=\n      ∃ m : Fin (n + 1), ∀ j : Fin (3 * n),\n        a.val j =\n          decide (if j.val / 3 < m.val then j.val % 3 = 0 else j.val % 3 = 2)\n    let isGroundState (n : ℕ) (y : ℝ) (ψ : State (3 * n)) : Prop :=\n      ψ ≠ 0 ∧\n      (∀ a : Configuration (3 * n),\n        (Finset.univ.filter (fun j : Fin (3 * n) => a.val j = true)).card ≠ n →\n          ψ a = 0) ∧\n      Matrix.mulVec (supercharge (3 * n) y) ψ = 0 ∧\n      Matrix.mulVec (Matrix.conjTranspose (supercharge (3 * n) y)) ψ = 0 ∧\n      (y = 0 → ∃ c : ℂ, c ≠ 0 ∧ ψ = (fun a => if isKink n a then c else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider the open supersymmetric fermion chain with $N=3n$ sites for each integer $n\\ge1$, with the couplings $(y,1,y)$ repeated from site one. Choose the central probe site by\n$$\nj_c(n)=\n\\begin{cases}\n\\dfrac{3n}{2}-1, & n\\text{ even},\\\\[4pt]\n\\dfrac{3n+1}{2}, & n\\text{ odd}.\n\\end{cases}\n$$",
+      "id": "central-probe",
+      "lean_fragment": "    let centre (n : ℕ) : ℕ :=\n      if n % 2 = 0 then (3 * n) / 2 - 1 else (3 * n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\dagger$ denotes the Hilbert adjoint. For $y\\ne0$ take any nonzero vector in the unique zero-energy ground-state ray in the sector with exactly $n$ particles. At $y=0$ take the ray selected by continuity from nonzero coupling. Its representative is the uniform sum of the $n+1$ kink configurations $(100)^m(001)^{n-m}$ for $m=0,\\ldots,n$, where the powers denote repetition of the corresponding three-site blocks. The normalized occupation probability is\n$$\n\\rho_n^{(j)}(y)=\n\\frac{\\langle\\Psi_n(y),c_j^\\dagger c_j\\Psi_n(y)\\rangle}{\\|\\Psi_n(y)\\|^2}.\n$$",
+      "id": "normalized-occupation",
+      "lean_fragment": "    let squaredWeight (n : ℕ) (ψ : State (3 * n))\n        (p : Configuration (3 * n) → Prop) : ℝ :=\n      (Finset.univ.filter p).sum fun a => Complex.normSq (ψ a)\n    let density (n : ℕ) (ψ : State (3 * n)) : ℝ :=\n      squaredWeight n ψ\n        (fun a => ∃ j : Fin (3 * n), j.val + 1 = centre n ∧ a.val j = true) /\n        squaredWeight n ψ (fun _ => True)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where\n$$\n\\rho_\\infty(r)=\n\\begin{cases}\n\\dfrac{2r^2}{1+2r^2+\\sqrt{1+8r^2}}, & 0\\le r\\le 1,\\\\[6pt]\n\\dfrac{4r^2-1+4r\\sqrt{r^2-1}}{1+8r^2}, & r>1.\n\\end{cases}\n$$\nThe weak-coupling branch is written in rationalized form and gives the common branch value $1/3$ at $|y|=1$. The magnitude $|y|$ expresses the evenness of the occupation probability under reversal of the coupling sign.",
+      "id": "specified-limit-value",
+      "lean_fragment": "    let limitDensity (r : ℝ) : ℝ :=\n      if r ≤ 1 then\n        (2 * r ^ 2) / (1 + 2 * r ^ 2 + Real.sqrt (1 + 8 * r ^ 2))\n      else\n        (4 * r ^ 2 - 1 + 4 * r * Real.sqrt (r ^ 2 - 1)) / (1 + 8 * r ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed real coupling $y$ and every choice of the specified nonzero ground state $\\Psi_n(y)$ for each chain size, Beccaria and Hagendorf conjecture that the normalized occupation probability at this site satisfies\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(j_c(n))}(y)=\\rho_\\infty(|y|),\n$$",
+      "id": "thermodynamic-limit",
+      "lean_fragment": "    ∀ y : ℝ,\n      (∀ m : ℕ, ∃ ψ : State (3 * (m + 1)), isGroundState (m + 1) y ψ) ∧\n      (∀ ψ : (m : ℕ) → State (3 * (m + 1)),\n        (∀ m : ℕ, isGroundState (m + 1) y (ψ m)) →\n        Filter.Tendsto (fun m : ℕ => density (m + 1) (ψ m)) Filter.atTop\n          (nhds (limitDensity |y|)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-627a7927027a2f44f18be8479d9ac744ee1f6c47",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition specifies the first staggering, the ground-state selection, the central probe for each parity and the conjectured limit in both coupling regimes. It also specifies state existence at every positive size.",
+      "credit": "Matteo Beccaria and Christian Hagendorf proposed the open-chain limit in 2012. They credit Paul Fendley and Christian Hagendorf for the periodic-chain comparison, Huijse and Schoutens for the cohomological ground-state background, and Huijse, Moran, Vala and Schoutens for the zero-coupling kink state.",
+      "motivation": "The authors ask how the occupation probability deep in an open supersymmetric chain depends on coupling strength. The parity-dependent probe makes the comparison with the periodic chain precise.",
+      "statement": "Consider the open supersymmetric fermion chain with $N=3n$ sites for each integer $n\\ge1$, with the couplings $(y,1,y)$ repeated from site one. Choose the central probe site by\n$$\nj_c(n)=\n\\begin{cases}\n\\dfrac{3n}{2}-1, & n\\text{ even},\\\\[4pt]\n\\dfrac{3n+1}{2}, & n\\text{ odd}.\n\\end{cases}\n$$\nFor every fixed real coupling $y$ and every choice of the specified nonzero ground state $\\Psi_n(y)$ for each chain size, Beccaria and Hagendorf conjecture that the normalized occupation probability at this site satisfies\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(j_c(n))}(y)=\\rho_\\infty(|y|),\n$$\nwhere\n$$\n\\rho_\\infty(r)=\n\\begin{cases}\n\\dfrac{2r^2}{1+2r^2+\\sqrt{1+8r^2}}, & 0\\le r\\le 1,\\\\[6pt]\n\\dfrac{4r^2-1+4r\\sqrt{r^2-1}}{1+8r^2}, & r>1.\n\\end{cases}\n$$\nThe weak-coupling branch is written in rationalized form and gives the common branch value $1/3$ at $|y|=1$. The magnitude $|y|$ expresses the evenness of the occupation probability under reversal of the coupling sign.",
+      "title": "Beccaria–Hagendorf central-site density conjecture for the open staggered fermion chain"
+    },
+    "zh": {
+      "contribution": "登记命题明确第一种交错方式、有限链基态的选择、两种粒子数奇偶情形的中心探针，以及弱耦合和强耦合的猜想极限，同时要求每个正尺寸都存在符合定义的态。",
+      "credit": "Matteo Beccaria 与 Christian Hagendorf 于二〇一二年提出开链极限猜想。文中引用 Paul Fendley 与 Christian Hagendorf 的周期链研究、Huijse 与 Schoutens 的有限链基态上同调结果，以及 Huijse、Moran、Vala 与 Schoutens 关于零耦合扭结态的工作。",
+      "motivation": "作者考察开边界超对称链内部的格点占据概率如何依赖耦合强度，并按粒子数奇偶选取探针，以便与周期链相应密度比较。",
+      "statement": "对每个整数 $n\\ge1$，考虑含 $N=3n$ 个格点的开边界超对称费米子链，从第一格点起重复交错耦合 $(y,1,y)$。按下式选取中心探测格点。\n$$\nj_c(n)=\n\\begin{cases}\n\\dfrac{3n}{2}-1, & n\\text{ 为偶数},\\\\[4pt]\n\\dfrac{3n+1}{2}, & n\\text{ 为奇数}.\n\\end{cases}\n$$\nBeccaria 与 Hagendorf 猜想，对每个固定的实耦合 $y$，并对每个链长任取符合下述定义的非零基态 $\\Psi_n(y)$，所选格点上的归一化占据概率满足\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(j_c(n))}(y)=\\rho_\\infty(|y|),\n$$\n其中\n$$\n\\rho_\\infty(r)=\n\\begin{cases}\n\\dfrac{2r^2}{1+2r^2+\\sqrt{1+8r^2}}, & 0\\le r\\le 1,\\\\[6pt]\n\\dfrac{4r^2-1+4r\\sqrt{r^2-1}}{1+8r^2}, & r>1.\n\\end{cases}\n$$\n弱耦合分支采用有理化形式，在 $|y|=1$ 处给出两支共同的值 $1/3$。以 $|y|$ 表示耦合强度，是因为变换耦合符号保持占据概率。",
+      "title": "Beccaria–Hagendorf 开边界交错费米子链中心格点密度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-053729-7EE6-OpenStaggeredFermionChainCentralSiteDensityLimit",
+  "review_scope": {
+    "boundary_cases": "The ray at zero coupling is the uniform kink ray. The central probe is empty on each kink. At unit magnitude the rationalized weak branch and the strong formula both give one third.",
+    "correspondence": {
+      "conclusion": "For every admissible sequence the parity-dependent occupation probabilities converge to the displayed weak or strong branch for the fixed coupling magnitude.",
+      "correspondence": "The paper labels physical sites from one and the matrix uses finite indices starting from zero. The density compensates for this offset and the signed matrix realizes the dressed annihilator.",
+      "definitions": "The finite hard-core space, the signed removal operator, the first staggering pattern and the normalized occupation expectation have the same meanings in the source and Lean.",
+      "hypotheses": "Each positive particle count specifies a chain of three times that many sites with open endpoints. The coupling is fixed and real. The vector is in the specified particle sector and selected zero-energy ray.",
+      "reviewer": "site-review-nSqGZiiQQZzmwt-DYEwQ30jzpzZyJ28fN0SZGc53owA",
+      "scope": "The audit covers the independently posed open-chain central-density limit under the first staggering. The periodic-chain comparison and other probes provide context.",
+      "source_statement": "The fixed second arXiv version explicitly conjectures the two thermodynamic expressions at the center probe on printed page eleven."
+    },
+    "dependencies": "The frozen Lean target uses Mathlib finite sums, matrices, squared norms, real square roots and filters. The source correspondence uses the model, the cited finite ground-state result and the continuity selection.",
+    "domains": "The length parameter covers all positive integers. The scalar parameter is real, occupation values are binary, ground-state coefficients are complex and densities are real.",
+    "nonvacuity": "The target requires a qualifying nonzero state at every positive size. Finite-chain existence comes from the source model and the selected kink construction, and the squared norm in the density is positive.",
+    "preparer": "site-publication-627a7927027a2f44f18be8479d9ac744ee1f6c47",
+    "reviewer": "site-review-nSqGZiiQQZzmwt-DYEwQ30jzpzZyJ28fN0SZGc53owA",
+    "source_sha256": "01d5fc54b78bf239508e10b5c372a6199d1c3c2118f8143bb913ce3430a0bdaf",
+    "target_digest": "5860bc4af194bef7ce45671c11739c5910560b10a8b6e7bf1e5baefe81674a22"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matteo Beccaria",
+      "Christian Hagendorf"
+    ],
+    "locator": "Section Three, subsection One, part Three, printed page eleven, the paragraph on the centre of the chain and the piecewise formula that follows.",
+    "path": "README.md",
+    "prior_credit": "Beccaria and Hagendorf proposed the open-chain limit. They compare the formula with densities in the parity-even ground state of the periodic chain studied by Paul Fendley and Christian Hagendorf. They cite Liza Huijse and Kareljan Schoutens for the finite-chain ground-state ray at nonzero couplings, and Liza Huijse, N. Moran, J. Vala and Kareljan Schoutens for the zero-coupling kink state.",
+    "revision": "627a7927027a2f44f18be8479d9ac744ee1f6c47",
+    "sha256": "01d5fc54b78bf239508e10b5c372a6199d1c3c2118f8143bb913ce3430a0bdaf"
+  },
+  "source_digest": "01d5fc54b78bf239508e10b5c372a6199d1c3c2118f8143bb913ce3430a0bdaf",
+  "sources": {
+    "README.md": {
+      "sha256": "01d5fc54b78bf239508e10b5c372a6199d1c3c2118f8143bb913ce3430a0bdaf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let Configuration (length : ℕ) :=\n      {a : Fin length → Bool //\n        ∀ i j : Fin length, i.val + 1 = j.val → a i = false ∨ a j = false}\n    let State (length : ℕ) := Configuration length → ℂ\n    let supercharge (length : ℕ) (y : ℝ) :\n        Matrix (Configuration length) (Configuration length) ℂ :=\n      Matrix.of fun a b =>\n        Finset.univ.sum fun j : Fin length =>\n          if b.val j = true ∧ a.val j = false ∧\n              (∀ i : Fin length, i ≠ j → a.val i = b.val i) then\n            (if j.val % 3 = 1 then (1 : ℂ) else (y : ℂ)) *\n              (-1 : ℂ) ^\n                (Finset.univ.filter (fun i : Fin length => i < j ∧ b.val i = true)).card\n          else 0\n    let isKink (n : ℕ) (a : Configuration (3 * n)) : Prop :=\n      ∃ m : Fin (n + 1), ∀ j : Fin (3 * n),\n        a.val j =\n          decide (if j.val / 3 < m.val then j.val % 3 = 0 else j.val % 3 = 2)\n    let isGroundState (n : ℕ) (y : ℝ) (ψ : State (3 * n)) : Prop :=\n      ψ ≠ 0 ∧\n      (∀ a : Configuration (3 * n),\n        (Finset.univ.filter (fun j : Fin (3 * n) => a.val j = true)).card ≠ n →\n          ψ a = 0) ∧\n      Matrix.mulVec (supercharge (3 * n) y) ψ = 0 ∧\n      Matrix.mulVec (Matrix.conjTranspose (supercharge (3 * n) y)) ψ = 0 ∧\n      (y = 0 → ∃ c : ℂ, c ≠ 0 ∧ ψ = (fun a => if isKink n a then c else 0))\n    let centre (n : ℕ) : ℕ :=\n      if n % 2 = 0 then (3 * n) / 2 - 1 else (3 * n + 1) / 2\n    let squaredWeight (n : ℕ) (ψ : State (3 * n))\n        (p : Configuration (3 * n) → Prop) : ℝ :=\n      (Finset.univ.filter p).sum fun a => Complex.normSq (ψ a)\n    let density (n : ℕ) (ψ : State (3 * n)) : ℝ :=\n      squaredWeight n ψ\n        (fun a => ∃ j : Fin (3 * n), j.val + 1 = centre n ∧ a.val j = true) /\n        squaredWeight n ψ (fun _ => True)\n    let limitDensity (r : ℝ) : ℝ :=\n      if r ≤ 1 then\n        (2 * r ^ 2) / (1 + 2 * r ^ 2 + Real.sqrt (1 + 8 * r ^ 2))\n      else\n        (4 * r ^ 2 - 1 + 4 * r * Real.sqrt (r ^ 2 - 1)) / (1 + 8 * r ^ 2)\n    ∀ y : ℝ,\n      (∀ m : ℕ, ∃ ψ : State (3 * (m + 1)), isGroundState (m + 1) y ψ) ∧\n      (∀ ψ : (m : ℕ) → State (3 * (m + 1)),\n        (∀ m : ℕ, isGroundState (m + 1) y (ψ m)) →\n        Filter.Tendsto (fun m : ℕ => density (m + 1) (ψ m)) Filter.atTop\n          (nhds (limitDensity |y|)))\n",
+    "state": "preparing",
+    "target_digest": "5860bc4af194bef7ce45671c11739c5910560b10a8b6e7bf1e5baefe81674a22"
+  },
+  "target_id": "proposition"
+}

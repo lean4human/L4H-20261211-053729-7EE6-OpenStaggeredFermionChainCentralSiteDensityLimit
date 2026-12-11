@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first allowed size the space has three physical sites. The empty fictitious sites require no additional coordinates.",
+      "clause": "finite-open-chain",
+      "conclusion": "The configuration and state definitions specify the finite spaces used for the density conjecture at each size.",
+      "definitions": "The subtype contains precisely the binary words with no adjacent occupied physical sites. Coefficients are complex in the orthonormal occupation basis.",
+      "dependencies": "The construction uses finite indices, Boolean occupation values and complex coefficient functions as in the model of the paper.",
+      "hypotheses": "The chain is open because the adjacency test only allows consecutive physical indices and never connects its endpoints.",
+      "nonvacuity": "The admissible occupation basis includes the empty configuration. Existence of a nonzero state in the required particle sector is separately asserted.",
+      "quantifiers": "The length is three times every positive particle count, represented by a natural index increased by one.",
+      "scope_and_credit": "Section Two, subsection One of Beccaria and Hagendorf defines the open hard-core model. Section Three fixes the length convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index correction puts the unit coupling on physical sites numbered two modulo three and preserves the end terms of the open chain.",
+      "clause": "staggered-supercharge",
+      "conclusion": "The matrix equals the dressed annihilation charge on the allowed configurations. Its unit coefficient falls on every second site of a block.",
+      "definitions": "The row is the configuration after erasing one occupied source site. The fermion sign counts the occupied source sites strictly to its left.",
+      "dependencies": "The matrix definition uses a finite sum over the physical sites and integer powers of negative one for the fermion signs.",
+      "hypotheses": "Admissibility ensures that the neighbors of the erased particle are empty. The boundary projectors act as identity at the two fictitious sites.",
+      "nonvacuity": "The occupation basis and symbolically specified real coupling define the charge even when the weak-coupling coefficients vanish.",
+      "quantifiers": "Every physical site contributes to the charge sum for each fixed real coupling and finite chain length.",
+      "scope_and_credit": "Beccaria and Hagendorf give the supercharges and the first staggering pattern in Section Two, subsection One and Equation One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The kernel conditions apply for all couplings. At zero coupling the additional continuity selection is recorded by a separate clause.",
+      "clause": "zero-energy-particle-sector",
+      "conclusion": "The two kernel equations are equivalent to zero Hamiltonian energy because the energy expectation is the sum of the two squared norms.",
+      "definitions": "In the orthonormal basis the Hilbert adjoint is represented by the complex conjugate transpose. The Hamiltonian is the sum of the two adjoint products.",
+      "dependencies": "Equivalence of the Hamiltonian and kernel formulations uses the positive norm on the finite orthonormal coefficient space.",
+      "hypotheses": "The state is nonzero and has coefficients supported only on configurations of the prescribed particle count.",
+      "nonvacuity": "The manuscript invokes the unique nonzero ground-state ray at nonzero coupling. The target explicitly requires some admissible state at each size.",
+      "quantifiers": "The predicate is imposed independently on the selected state at each size and for the real coupling under consideration.",
+      "scope_and_credit": "The original model and the nonzero-coupling ground-state result are described in Section Two. Beccaria and Hagendorf credit Huijse and Schoutens for the cohomology argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two extreme splits give the two ordered configurations. The block boundaries and the hard-core condition admit all the listed splits.",
+      "clause": "selected-zero-coupling-state",
+      "conclusion": "The admissible zero-coupling state is precisely the ray of the uniform finite sum selected by continuity in the source.",
+      "definitions": "A kink has its particle at the first position of every block before the split and at the third position of every remaining block.",
+      "dependencies": "The kink predicate and its equal-coefficient condition use only finite positions and the prescribed site occupations.",
+      "hypotheses": "At zero coupling the ground-state predicate assigns one common nonzero complex coefficient to the kinks and zero to every other configuration.",
+      "nonvacuity": "The uniform sum is nonzero because the kinks are distinct. The middle sites are empty and each has an occupied neighbor, so both charge conditions hold.",
+      "quantifiers": "For each positive size the split coordinate ranges from zero through the particle count, inclusive.",
+      "scope_and_credit": "Section Three, subsection One, part One derives the uniform kink ray. The paper also credits Huijse, Moran, Vala and Schoutens for earlier perturbation theory.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the probe is site two, and at size two it is also site two. For all larger sizes both parity prescriptions stay in the chain.",
+      "clause": "central-probe",
+      "conclusion": "Both one-based probes are exactly those in the opening paragraph on the centre of the chain on printed page eleven.",
+      "definitions": "For an even count the point is half the number of sites minus one. For an odd count the number of sites is increased by one and the resulting even number is halved.",
+      "dependencies": "Natural division is exact within each parity branch. The even branch has no truncated subtraction at an allowed size.",
+      "hypotheses": "The density predicate converts the zero-based index to a physical site by adding one before comparing it with the probe.",
+      "nonvacuity": "At every positive size a unique physical coordinate realizes the prescribed index, and both parities yield a site numbered two modulo three.",
+      "quantifiers": "The probe is chosen for every positive size, with the choice determined by the parity of the particle count.",
+      "scope_and_credit": "The probe is the one Beccaria and Hagendorf choose for staggering one in Section Three, subsection One, part Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero coupling the selected probe is empty in each kink, giving a zero numerator and a positive denominator at every size.",
+      "clause": "normalized-occupation",
+      "conclusion": "The ratio equals the normalized expectation of the number operator in the paper and is invariant under nonzero global rescaling.",
+      "definitions": "The number operator is diagonal in the occupation basis and keeps precisely the configurations with an occupied probe.",
+      "dependencies": "The finite weighted sums use complex squared norms and give a real valued occupation probability.",
+      "hypotheses": "The denominator sums squared absolute values over all configurations. A nonzero vector assures a strictly positive denominator.",
+      "nonvacuity": "There is no need to pick a unit representative because the same nonzero state supplies numerator and denominator.",
+      "quantifiers": "The density is defined for the specified nonzero state at each finite size and evaluated at that size’s probe.",
+      "scope_and_credit": "Beccaria and Hagendorf define the normalized site occupation probability on printed page nine of Section Three, subsection One, part Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two branch values agree at one and give one third. At zero the formula gives zero, which agrees with the kink occupations.",
+      "clause": "specified-limit-value",
+      "conclusion": "The strong branch uses a positive radical term and the same denominator as the conjecture for staggering one.",
+      "definitions": "The weak fraction is obtained by multiplying the printed numerator and denominator by the conjugate radical expression and canceling the common factor away from the endpoint.",
+      "dependencies": "The formula uses real powers and square roots. Diagonal sign conjugation on the occupation basis preserves the density and gives dependence on the magnitude.",
+      "hypotheses": "The weak branch includes the unit endpoint by continuity and the strong square root is evaluated strictly above unit magnitude.",
+      "nonvacuity": "The weak denominator is positive for every nonnegative magnitude. The strong denominator is positive and its radicand is positive in its domain.",
+      "quantifiers": "The formula is evaluated at the magnitude of the one real coupling fixed in the outermost quantifier.",
+      "scope_and_credit": "The printed piecewise conjecture on page eleven and the sign symmetry on page eight belong to Beccaria and Hagendorf. Their comparison credits Fendley and Hagendorf for the periodic chain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parities are included in a single sequence. Zero coupling has density zero and unit magnitude is assigned the common value one third.",
+      "clause": "thermodynamic-limit",
+      "conclusion": "The normalized density at the stated parity-dependent site converges to the specified real piecewise value, as asserted by the open-chain conjecture.",
+      "definitions": "The natural index increased by one parametrizes all positive sizes. Convergence is expressed by the natural at-top filter and a real neighborhood filter.",
+      "dependencies": "Finite-state uniqueness away from zero and scale invariance justify comparing every admissible choice with the occupation expectation of the paper.",
+      "hypotheses": "At every size the state is nonzero, satisfies both zero-energy kernel equations in the required sector and uses the selected kink ray at zero coupling.",
+      "nonvacuity": "The first conjunct requires an admissible state at each size. The source supplies the ground-state ray for nonzero coupling and the uniform kink ray at zero.",
+      "quantifiers": "The coupling is fixed before the size increases, and the convergence conclusion applies to every sequence of admissible size-indexed states.",
+      "scope_and_credit": "Section Three, subsection One, part Three on page eleven is the independent open-chain conjecture of Matteo Beccaria and Christian Hagendorf.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "98e24551ac769b97a9aa0042f2edc4afd76b068796c1f7eef286f7f80ad03238",
+  "repository": "lean4human/L4H-20261211-053729-7EE6-OpenStaggeredFermionChainCentralSiteDensityLimit",
+  "reviewer_operation": "site-review-nSqGZiiQQZzmwt-DYEwQ30jzpzZyJ28fN0SZGc53owA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source clauses cover the finite open chain, both staggering and particle-sector restrictions, the signed supercharge, its adjoint kernel condition, the zero-coupling selection, the parity probe and normalized density, both branches, finite-state existence, and the quantification of convergence at fixed real coupling. The open-chain claim is explicitly attributed to the authors of the original question on printed page eleven.",
+  "source_digest": "01d5fc54b78bf239508e10b5c372a6199d1c3c2118f8143bb913ce3430a0bdaf",
+  "target_id": "proposition"
+}
